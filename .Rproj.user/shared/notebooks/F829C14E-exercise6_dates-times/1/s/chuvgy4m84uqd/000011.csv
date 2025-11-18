@@ -1,0 +1,64 @@
+"0","install.packages(""move"")
+"
+"2","WARNING: Rtools is required to build R packages but is not currently installed. Please download and install the appropriate version of Rtools before proceeding:
+
+https://cran.rstudio.com/bin/windows/Rtools/
+"
+"2","tentando a URL 'https://cran.rstudio.com/bin/windows/contrib/4.4/geosphere_1.5-20.zip'
+"
+"2","Content type 'application/zip'"
+"2"," length 1530586 bytes (1.5 MB)
+"
+"2","downloaded 1.5 MB
+
+"
+"2","tentando a URL 'https://cran.rstudio.com/bin/windows/contrib/4.4/sp_2.2-0.zip'
+"
+"2","Content type 'application/zip'"
+"2"," length 5308960 bytes (5.1 MB)
+"
+"2","downloaded 5.1 MB
+
+"
+"2","tentando a URL 'https://cran.rstudio.com/bin/windows/contrib/4.4/raster_3.6-32.zip'
+"
+"2","Content type 'application/zip'"
+"2"," length 3710701 bytes (3.5 MB)
+"
+"2","downloaded 3.5 MB
+
+"
+"2","tentando a URL 'https://cran.rstudio.com/bin/windows/contrib/4.4/terra_1.8-60.zip'
+"
+"2","Content type 'application/zip'"
+"2"," length 42114470 bytes (40.2 MB)
+"
+"2","downloaded 40.2 MB
+
+"
+"2","tentando a URL 'https://cran.rstudio.com/bin/windows/contrib/4.4/move_4.2.6.zip'
+"
+"2","Content type 'application/zip'"
+"2"," length 3285729 bytes (3.1 MB)
+"
+"2","downloaded 3.1 MB
+
+"
+"1","pacote ‘geosphere’ desempacotado com sucesso e somas MD5 verificadas
+"
+"1","pacote ‘sp’ desempacotado com sucesso e somas MD5 verificadas
+"
+"1","pacote ‘raster’ desempacotado com sucesso e somas MD5 verificadas
+"
+"1","pacote ‘terra’ desempacotado com sucesso e somas MD5 verificadas
+"
+"1","pacote ‘move’ desempacotado com sucesso e somas MD5 verificadas
+"
+"1","
+"
+"1",""
+"1","Os pacotes binários baixados estão em
+	C:\Users\kimbe\AppData\Local\Temp\RtmpKCy7GY\downloaded_packages"
+"1",""
+"1","
+"

@@ -1,0 +1,7 @@
+"0","## What is the mean of the first numeric column?
+mean (cars$speed)
+"
+"1","[1]"
+"1"," 15.4"
+"1","
+"

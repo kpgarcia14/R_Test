@@ -1,0 +1,7 @@
+"0",""
+"0","# Pivot back to long format"
+"0","species_habs_long <- pivot_longer(species_habs_wide,"
+"0","                                  cols = -species,"
+"0","                                  names_to = ""habitat"","
+"0","                                  values_to = ""count"")"
+"0","head(species_habs_long)"

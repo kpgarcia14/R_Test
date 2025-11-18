@@ -1,0 +1,33 @@
+knitr::opts_chunk$set(echo = TRUE,  error = TRUE)
+summary(cars)
+# install.packages("tidyverse")
+library(tidyverse)
+##############  Section 1: Working with Directories and Projects ##############
+# What is your current working directory?
+getwd()
+# Pull up the help page for this function
+?getwd #Note the absence of parentheses when pulling up the help page
+# Set your working directory (if needed)
+setwd("C:/Kimii/Doctorado/PhD/UGA/Classes/R/FANR_8950_Fall2025")  # Uncomment and fill in if you want to manually set your working directory
+# Identify files in your working directory
+dir()
+# install.packages("tidyverse")
+library(tidyverse)
+##############  Section 1: Working with Directories and Projects ##############
+# What is your current working directory?
+getwd()
+# Pull up the help page for this function
+?getwd #Note the absence of parentheses when pulling up the help page
+# Set your working directory (if needed)
+setwd("C:/Kimii/Doctorado/PhD/UGA/Classes/R/FANR_8950_Fall2025")  # Uncomment and fill in if you want to manually set your working directory
+# If working in an R project, you should not need to use getwd() and setwd()
+# Identify files in your working directory
+dir()
+# Create a new folder called "data" within this directory (if it doesn't exist)
+dir.create("data") #add folder name "data" here
+# Check that this worked: do you see a new entry with your chosen folder name?
+dir()
+# BONUS: list files in one directory above and one directory below this one
+dir("../") #../navigates up
+dir("data") #directory name
+getwd()

@@ -1,0 +1,7 @@
+"0","# What is the mean height of trees with a small DBH?
+mean(small_trees$dbh_cm)
+"
+"1","[1]"
+"1"," 43.64"
+"1","
+"

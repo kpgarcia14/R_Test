@@ -1,0 +1,6 @@
+"0","dat <- data.frame(animals = c(""gray squirrel"",""white-tailed deer"",""scarlet tanager""),"
+"0","                  counts = c(1, 5, 2))"
+"0","dat$observer <- c(""Claire"", ""Claire"", ""Unknown"", ""Unknown"")"
+"2","Error in `$<-.data.frame`(`*tmp*`, observer, value = c(""Claire"", ""Claire"",  : 
+  substituto tem 4 linhas, dados têm 3
+"

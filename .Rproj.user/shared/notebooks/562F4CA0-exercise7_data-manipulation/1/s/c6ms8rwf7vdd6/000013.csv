@@ -1,0 +1,5 @@
+"0",""
+"0","# Make sure names match and redo binding"
+"0","surveys_2023 <- rename(surveys_2023, date = sampling_date)"
+"0","surveys_augmented <- bind_rows(surveys, surveys_2023)"
+"0",""

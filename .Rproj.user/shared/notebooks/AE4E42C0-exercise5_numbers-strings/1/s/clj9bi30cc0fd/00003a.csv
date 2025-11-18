@@ -1,0 +1,7 @@
+"0","# Create a new data frame that excludes data from 2022"
+"0",""
+"0","non_2022 <- surveys %>%"
+"0","  filter(year !=2022)"
+"0","___"
+"2","Error: unexpected input in ""__""
+"

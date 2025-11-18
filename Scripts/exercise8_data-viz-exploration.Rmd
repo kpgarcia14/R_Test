@@ -1,0 +1,274 @@
+---
+title: "Exercise 8: Data Visualization for Exploration"
+author: "Kimberly Garcia" #fill your name here
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Section 1: `palmerpenguins` plots
+
+Here we will use a different data set and again build on skills in this lesson and previous lessons to create exploratory graphics. Here, we will use the `palmerpenguins` dataset, which is designed for just this. Data were collected and made available by Dr. Kristen Gorman and the Palmer Station, Antarctica Long Term Ecological Research Network (LTER).
+
+```{r, echo = T}
+# Load packages
+library(tidyverse)
+# install.packages("palmerpenguins")
+library(palmerpenguins)
+library(here)
+
+# Take a quick look at the penguins data
+glimpse(penguins) #a tidy version of str()
+
+# Create a scatterplot of flipper length vs. body mass
+ggplot(data = penguins, aes(x = flipper_length_mm, y = body_mass_g)) +
+  geom_point() +
+  labs(x = "Flipper Length (mm)", y = "Body Mass (g)")
+
+# Update the above plot to use species as color and sex as shape
+ggplot(data = penguins, aes(x = flipper_length_mm, y = body_mass_g)) +
+  geom_point(aes(color=species, shape=sex)) +
+  labs(x = "Flipper Length (mm)", y = "Body Mass (g)")
+
+# Update the above scatterplot to measure flipper length in cm and body mass in kg
+penguins %>%
+  mutate(flipper_length_cm = flipper_length_mm / 10,
+         body_mass_kg = body_mass_g/1000) %>%
+  ggplot(aes(x = flipper_length_cm, y = body_mass_kg)) +
+  geom_point(aes(color = species, shape = sex)) +
+  labs(x = "Flipper Length (cm)", y = "Body Mass (kg)")
+
+# Make a boxplot showing the distribution of body mass for each species, 
+# with boxes colored by species
+ggplot(penguins, aes(x = species, y = body_mass_g, fill = species)) +
+  geom_boxplot() +
+  labs(x = "Species", y = "Body Mass (g)")
+
+# Plot the number of observations per island using a bar chart
+ggplot(penguins, aes(x = island)) +
+  geom_bar() +
+  labs(x = "Island", y = "Count")
+
+# Plot the number of observations per species using a column chart
+penguins_n <- penguins %>%
+  group_by(species) %>%
+  summarize(n=n())
+ggplot(penguins_n, aes(x = species, y = n)) +
+  geom_col() +
+  labs(x = "Species", y = "Count")
+```
+
+What is the difference between `geom_col()` and `geom_bar()`?
+
+The difference is that geom_bar only has X axis and assumes the Y axis is a the sample size. However, in the geom_col you need to specify both axis. This is why it was created an object with the counts in a column before making the graph. Bars are helpful if you have count data, but if not, it will not make much sense.
+
+
+```{r}
+# Create a summary of average body mass by species and plot it as points
+avg_mass <- penguins %>%
+  group_by(species) %>%
+  summarize(mean_mass = mean(body_mass_g, na.rm=T))
+
+ggplot(avg_mass, aes(x = species, y = mean_mass)) +
+  geom_point() +
+  labs(y = "Mean Body Mass (g)")
+
+# Create a scatterplot of bill length vs bill depth, adding some transparency 
+# to handle overlapping points
+ggplot(penguins, aes(x = bill_length_mm, y = bill_depth_mm)) +
+  geom_point(alpha=0.3, colour="purple") 
+
+# Create a line plot of average flipper length by year, per species
+penguin_avg <- penguins %>%
+  group_by(year, species) %>%
+  summarize(mean_flipper = mean(flipper_length_mm, na.rm=T))
+
+p_flip <- ggplot(penguin_avg, aes(x = year, y = mean_flipper, 
+                        color = species, linetype = species,
+                        group = species)) +
+  geom_line() +
+  labs(y = "Mean Flipper Length (mm)")
+p_flip
+
+# Add points to this plot
+p_flip +
+  geom_point(data = penguin_avg, aes(y = mean_flipper),
+             alpha = 0.5)
+
+# Plot the distribution of body mass by species
+# Using a density plot
+ggplot(penguins, aes(body_mass_g, fill= species)) +
+  geom_density(alpha=0.3)
+```
+
+
+Working more with summary statistics:
+
+```{r}
+# Use ggplot's automatic summaries to create the same plot as above
+# Showing average body mass by species as points
+ggplot(penguins, aes(x = species, y = body_mass_g)) +
+  stat_summary(geom = "point", fun = "mean") +
+  labs(y = "Mean Body Mass (g)")
+
+# Create a plot showing the mean and standard error of body mass
+# By species (color) and island (axis)
+ggplot(penguins, aes(x = island, y = body_mass_g, color = species)) +
+  stat_summary() +
+  labs(x = "Island", y = "Body mass (g)")
+
+# Update this same plot to show the mean and one standard deviation of the mean
+# Hint: there is an example in the help page for stat_summary()
+ggplot(penguins, aes(x = island, y = body_mass_g, color = species)) +
+  stat_summary(fun.data = "mean_sdl", fun.args = list(mult=1)) +
+  labs(x = "Island", y = "Body mass (g)")
+
+# Create a plot showing a smoothed relationship 
+# of bill length as a function of body mass 
+ggplot(penguins, aes(x = body_mass_g, y = bill_length_mm)) +
+  geom_smooth()
+
+# Add scatterplot points to this plot
+ggplot(penguins, aes(x = body_mass_g, y = bill_length_mm)) +
+  geom_smooth() +
+  geom_point()
+```
+
+What does the shaded area produced by `geom_smooth()` represent?
+
+The shaded area represents the confidence interval.
+
+To practice joining and plotting in space, let's add some information 
+about the islands:
+
+```{r}
+island_info <- data.frame(island_name = c("Torgersen", "Biscoe", "Dream"),
+                          area_sqkm = c(0.126, 478.38, 1.678),
+                          long = c(-64.0833, -65.9164, -64.2333),
+                          lat = c(-64.7667, -65.7474, -64.7333))
+
+# Plot island locations and area as a map
+ggplot(island_info, 
+       aes(x = long, y = lat,
+           size = area_sqkm)) +
+  geom_point()
+
+# Combine the penguin data with the island information
+penguins_isl <- left_join(penguins, island_info, by = c("island"="island_name"))
+
+# Plot number of penguins sampled per island as a map
+map_n <- penguins_isl %>%
+  group_by(island, long, lat) %>% #you might need more than one argument here; one placeholder given
+  summarize(n=n()) %>%
+  ggplot(aes(x = long, y = lat, size = n)) +
+  geom_point()
+map_n
+
+# Add labels to the plot for each island
+map_n1 <- map_n +
+  geom_text(data = island_info, aes(label = island_name), 
+            size = 5, hjust = 1, vjust = 1)
+map_n1
+
+```
+
+Play with the `hjust` and `vjust` arguments above. What do these do?
+
+These arguments are used for alignment aesthetics. The number you put will influence where the text will appear. You can also use words to locate the text where you want to (like left, top, bottom, etc.)
+
+Notice that this plot specified a different argument for `data` for `map_n1`. What 
+would have happened if we just used `penguins` or `penguins_isl` here?
+
+This argument is telling R the data frame that it will use to extract the names of the labels. If we used penguins or penguins_isl, it wouldn't recognize the "island_name", we would have to put "island" which is the name of the column in those data frames. 
+
+```{r}
+# Expand the axis so you can actually see the labels
+map_n2 <- map_n1 +
+  scale_y_continuous(expand = c(0.2,0.2)) +
+  scale_x_continuous(expand = c(0.2,0.2))
+map_n2
+```
+
+## Section 2: Open-ended practice
+
+```{r}
+# Create a column/bar plot of the number of individuals sampled per year
+
+penguins_year <- penguins %>%
+  group_by(year) %>%
+  summarize(n=n())
+ggplot(penguins_year, aes(x = year, y = n)) +
+  geom_col() +
+  labs(x = "Year", y = "# of individuals")
+
+# Add colors by island to this plot as a stacked bar/column chart
+penguins_yr_isl <- penguins %>%
+  group_by(year, island) %>%
+  summarize(n=n())
+ggplot(penguins_yr_isl, aes(x = year, y = n, fill = island)) +
+  geom_col() +
+  labs(x = "Year", y = "# of individuals")
+
+# Scatterplot of flipper length as a function of body mass, colored by species, 
+# and save it as a named object
+
+graph_1 <- ggplot(data = penguins, aes(x = body_mass_g, y = flipper_length_mm)) +
+  geom_point(aes(color=species)) +
+  labs(x = "Body Mass (g)", y = "Flipper Length (mm)")
+graph_1
+
+# Add another element: a horizontal line for mean flipper length 
+# and a vertical line for mean body mass
+avg_mass_all <- penguins %>%
+  summarize(mean_mass = mean(body_mass_g, na.rm=T))
+
+avg_flipper_length_all <- penguins %>%
+  summarize(mean_length = mean(flipper_length_mm, na.rm=T))
+
+graph_2 <- graph_1 + 
+  geom_hline(yintercept= avg_flipper_length_all$mean_length)+
+  geom_vline(xintercept= avg_mass_all$mean_mass)
+graph_2
+
+# Plot the scaling relationship between body mass and bill length
+# Separately per species
+# Include points and a line derived from a *linear model* 
+# (this can be done within ggplot, no need to run a separate model)
+
+graph_3 <- ggplot(data = penguins, aes(x = body_mass_g, y = bill_length_mm)) +
+  geom_point(aes(color=species)) +
+  labs(x = "Body Mass (g)", y = "Bill Length (mm)")+
+  geom_smooth(method = "lm")
+graph_3
+# Update the plot to transform both size measurements to a log10 scale
+graph_4 <- ggplot(data = penguins, aes(x = log10(body_mass_g), y = log10(bill_length_mm))) +
+  geom_point(aes(color=species)) +
+  labs(x = "log10 Body Mass (g)", y = "log10 Bill Length (mm)")+
+  geom_smooth(method = "lm")
+graph_4
+
+```
+
+What does this plot show? (i.e., how would you describe the main message(s) of the plot?)
+
+This plot shows how bill length is influenced by the body mass in each species. The main message is that the relationship between these two variables somehow describe a linear function, but it is too scattered around depending on the species. The Gentoo penguins are the ones that best fit to the linear model.   
+
+```{r}
+# Create one more plot that includes at least one non-axis aesthetic 
+# (e.g., color, size)
+graph_5 <- ggplot(data = penguins, aes(x = body_mass_g, y = bill_length_mm)) +
+  geom_point(aes(color=island)) +
+  labs(x = "Body Mass (g)", y = "Bill Length (mm)")
+graph_5
+```
+
+What are two different types of plots you can use to visualize distributions? 
+
+Boxplot and histograms.
+
+When would you choose to use each one?
+
+I would histogram to see the overall distribution of my data. I would use boxplot to see the distribution considering median, quartiles and outliers. 
+

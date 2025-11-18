@@ -1,0 +1,179 @@
+---
+title: "Exercise 3: Troubleshooting in R"
+author: "Kimberly Garcia" #fill your name here
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE,  error = TRUE)
+```
+
+## Section 1: Interpreting error messages
+
+Below are some code snippets that produce errors. For each error below:
+
+1. Describe (in words) the issue creating the error
+2. Edit the code to fix it
+
+```{r, eval = TRUE, echo = TRUE, error = TRUE}
+dat <- data.frame(animals = c("gray squirrel","white-tailed deer","scarlet tanager"),
+                  counts = c(1, 5, 2))
+dat$observer <- c("Claire", "Claire", "Unknown", "Unknown")
+```
+
+Error description: I tried to include a column with 4 rows (observers), but there are only three observations, so the numbers do not match. I have to only include three observers, to match the quantity of observations.
+
+Corrected code:
+
+```{r, eval = TRUE, echo = TRUE, error = TRUE}
+dat <- data.frame(animals = c("gray squirrel","white-tailed deer","scarlet tanager"),
+                  counts = c(1, 5, 2))
+dat$observer <- c("Claire", "Claire", "Unknown")
+```
+
+```{r, eval = TRUE, echo = TRUE, error = TRUE}
+sites <- data.frame(long = c(-110.281, -115.831, -115.076),
+                    lat = c(43.891, 44.001, 38.765))
+print(sties)
+```
+
+Error description: The word sites is misspelled in the print command. That is why the object was not found. 
+
+Corrected code:
+
+```{r, eval = TRUE, echo = TRUE, error = TRUE}
+sites <- data.frame(long = c(-110.281, -115.831, -115.076),
+                    lat = c(43.891, 44.001, 38.765))
+print(sites)
+```
+
+```{r, eval = TRUE, echo = TRUE, error = TRUE}
+more sites <- data.frame(long = c(-120.214, -120.130, -121.001),
+                    lat = c(44.441, 45.011, 40.598))
+```
+
+Error description: Object name had a space, and it was not running. 
+Corrected code:
+
+```{r, eval = TRUE, echo = TRUE, error = TRUE}
+more_sites <- data.frame(long = c(-120.214, -120.130, -121.001),
+                    lat = c(44.441, 45.011, 40.598))
+```
+
+```{r, eval = TRUE, echo = TRUE, error = TRUE}
+values <- c(1,2,6,1,6,)
+print(values)
+```
+
+Error description: There is an extra comma, and then the object is not created because it is missing the 6 argument, and then there is not object to print.
+
+Corrected code:
+
+```{r, eval = TRUE, echo = TRUE, error = TRUE}
+values <- c(1,2,6,1,6)
+print(values)
+```
+
+```{r, eval = TRUE, echo = TRUE, error = TRUE}
+mean(c(1,3,0,10)
+```
+
+Error description: There is a missing parenthesis in the command
+
+Corrected code:
+
+```{r, eval = TRUE, echo = TRUE, error = TRUE}
+mean(c(1,3,0,10))
+```
+
+```{r, eval = TRUE, echo = TRUE, error = TRUE}
+here()
+```
+
+Error description: here is not loaded. So it can not be used. 
+
+Corrected code:
+
+```{r, eval = TRUE, echo = TRUE, error = TRUE}
+
+library(here)
+
+here()
+```
+
+## Section 2: Fixing unexpected results
+
+The following pieces of code give unexpected results. Can you describe the error and fix them?
+
+```{r, eval = TRUE, echo = TRUE, error = TRUE}
+library(dplyr)
+squirrels <- filter(dat, animals == "grey squirrel")
+nrow(squirrels)
+```
+
+Error description: When creating the object "gray" is misspelled, so it does not pull any data and that is why it is giving a 0 when I ask for the number of rows. 
+
+Corrected code:
+
+```{r, eval = TRUE, echo = TRUE, error = TRUE}
+library(dplyr)
+squirrels <- filter(dat, animals == "gray squirrel")
+nrow(squirrels)
+```
+
+
+```{r, eval = TRUE, echo = TRUE, error = TRUE}
+mean(4,6,10)
+```
+
+Error description: The values are not concatenated into an object, and the mean is calculated on an object. 
+
+Corrected code:
+
+```{r, eval = TRUE, echo = TRUE, error = TRUE}
+mean(c(4,6,10))
+```
+
+## Exercise 3 questions
+
+These questions will help you practice interpreting the help documentation provided by R.
+
+1. Look at the help page for the `dim` function.
+    
+    a. What types of objects can you provide into `dim()`?
+         
+         A matrix, array or data frame
+    
+    b. When inputting a data frame, what type of object you expect `dim()` to return?
+
+         Dim gives me the dimension of the object, so I will expect the number of rows and columns of the data frame.
+
+    c. When inputting a data frame with two rows, seven columns, and 10 unique values, what values do you expect `dim()` to return?
+         
+         2 7
+
+2. Look at the help page for the `readr` function `read_csv()` (hint: if you haven't already loaded `readr`, run `?readr::read_csv`).
+    
+    a. What types of objects should you provide in the `file` argument?
+         
+         The path where the file is, a connection, or the data you want to read (like a raw vector)
+    
+    b. What argument would you use to read in a CSV with three blank rows before the header (i.e., where the data starts on row 4 of the CSV)?
+         
+         skip_empty_rows=TRUE will ignore the three blank rows, or skip_empty_rows=FALSE will put NA in the blank rows. Depending on which data I prefer, I will choose one or the other. I think if is completely empty with no data, I will skip them. 
+    
+    c. What is the difference between the `read_csv()` and `read_csv2()` functions?
+         
+         The difference would be the punctaction that separates the values in the file. csv are separated by comma, and csv2 are separated by semicolon and the comma is used as decimal. 
+
+3. If you run the following code, you will get a warning message: `r log10(c(-1,1,10,100))`. 
+
+    a. What does this warning mean? 
+    
+        That there is an unexpected symbol (the space) in the code.
+    
+    b. What does `NaN` represent?
+
+        It means that there is "Not a Number". So the code is not considering negative value as a number. 
+
+

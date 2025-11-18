@@ -1,0 +1,6 @@
+"0",""
+"0","# Count the number of observations per combination of habitat types"
+"0","counts_by_habitat <- surveys %>%"
+"0","  group_by(across(c(habitat_class1:habitat_class3))) %>%"
+"0","  summarize(count = n())"
+"0","counts_by_habitat"

@@ -1,0 +1,6 @@
+"0","# Covert unknown sex to NA"
+"0","surveys <- surveys %>% "
+"0","  mutate(sex= na_if(as.character(sex), ""U""))"
+"0","___"
+"2","Error: unexpected input in ""__""
+"

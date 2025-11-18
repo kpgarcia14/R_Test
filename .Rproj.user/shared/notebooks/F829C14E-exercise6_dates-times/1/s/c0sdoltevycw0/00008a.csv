@@ -1,0 +1,8 @@
+"0","# What is the range of time lags between locations?
+  range(leroy$dt, na.rm=T)
+"
+"1","[1]"
+"1","  13.26668"
+"1"," 976.70000"
+"1","
+"

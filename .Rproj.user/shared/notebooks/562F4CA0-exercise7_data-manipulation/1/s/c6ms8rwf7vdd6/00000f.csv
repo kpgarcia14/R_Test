@@ -1,0 +1,6 @@
+"0","# Simulate hindfoot lengths for the survey data"
+"0","set.seed(1) # Setting the seed makes the random sample come out the same each time"
+"0","# Randomly sample from a normal distribution with mean of 15 and SD of 5"
+"0","# The number of elements should be the same as the number of surveys"
+"0","hindfoot_length_mm <- rnorm(n = nrow(surveys), mean = 15, sd = 5)"
+"0","hist(hindfoot_length_mm)"

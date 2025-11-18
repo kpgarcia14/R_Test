@@ -1,0 +1,15 @@
+"0","duration<- duration %>%"
+"0","  left_join(bird_data %>% select(ID, species), by = ""ID"")"
+"0",""
+"0","locations_duration <- duration %>%"
+"0","group_by(species) %>%"
+"0","  summarize("
+"0","    n_GPS = n(),    "
+"0","    min_duration= as.numeric(min(duration_days)),"
+"0","    max_duration= as.numeric(max(duration_days))"
+"0","  )"
+"1","[1m[33mError[39m in `group_by()`:[22m
+[38;5;253m[33m![38;5;253m Must group by variables found in `.data`.
+[31m✖[38;5;253m Column `species` is not found.[39m
+[90mRun `]8;;x-r-run:rlang::last_trace()rlang::last_trace()]8;;` to see where the error occurred.[39m
+"

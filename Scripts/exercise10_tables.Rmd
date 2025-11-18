@@ -1,0 +1,148 @@
+---
+title: 'Exercise 10: Tables'
+author: ''
+output:
+  word_document: default
+  html_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Section 1: Practice making summary tables
+
+Some of this section is review from the "grouping and summarizing" lesson. We will use the urban wildlife data again.
+
+```{r}
+library(tidyverse)
+library(here)
+library(flextable)
+library(officer)
+
+urban_data <- read_csv(here(___))
+
+# Create a summary table of sample sizes by study, keeping the citation information
+summ_studies <- urban_data %>%
+  group_by(study, ___, ___, ___, ___) %>%
+  summarize(___)
+head(summ_studies)
+
+# Create a summary table of sample sizes by study and health metric
+summ_health <- urban_data %>%
+  group_by(___, ___) %>%
+  summarize(___)
+
+# Then make the metrics into columns
+summ_health <- summ_health %>%
+  pivot_wider(id_cols = ___, names_from = ___, 
+              values_from = ___, values_fill = ___)
+
+# Then, add back in the citation information
+citations <- distinct(urban_data, ___, ___, ___, ___, ___)
+summ_health <- ___(summ_health, citations)
+head(summ_health)
+
+```
+
+## Section 2: Practice designing summary tables
+
+```{r}
+# Rename the columns of summ_health to be appropriate for display
+summ_health <- summ_health %>%
+# Convert all columns to title case
+  rename_with(___)
+names(summ_health)
+
+# Make sure formatting of Journal column is consistent
+head(summ_health$Journal)
+summ_health <- summ_health %>%
+  mutate(Journal = ___)
+head(summ_health$Journal)
+
+# Alphabetize by authors
+# Remove the study ID and title columns
+# Reorder columns so citation information is first
+summ_health <- summ_health %>%
+  arrange(___) %>%
+  select(___)
+# Double check that the names are what you expect
+names(summ_health)
+
+# Remove the grouping column
+summ_health <- summ_health %>%
+  ___ %>%
+  ___
+```
+
+
+```{r}
+# Use flextable to make this a "pretty" table
+ft_health <- flextable(summ_health)
+ft_health
+
+# Use flextable to format the text
+# Make the header row bold
+ft_health <- ft_health %>%
+  bold(___)
+
+# Create a new header for the sample sizes
+ft_health <- ft_health %>%
+  add_header_row(values = ___,
+                 colwidths = ___) 
+ft_health
+
+# Center this label
+ft_health <- ft_health %>%
+  align(part = ___, i = ___, align = ___)
+ft_health
+
+```
+
+
+## Section 3: Open-ended practice
+
+```{r}
+# Summarize the urban data
+# Create a table of mean and SD of effect size (r) by host class AND habitat (aqterr)
+
+
+# Export table to CSV with the following properties:
+# Round numeric variables to three decimal places
+# Rename the table to have informative names
+
+
+# Create a flexable table (starting from your raw summary, not the CSV output) 
+# with the following properties:
+# Round numeric variables to three decimal places
+# Rename the table to have informative names
+
+
+# Use the host class as a grouping variable
+# So that duplicate values are not repeated
+
+
+# Customize the table in one more way
+
+
+# Display your final table in the Markdown document
+
+```
+
+Recreate the table provided.
+
+```{r}
+
+
+```
+
+## Exercise 10 Questions
+
+1. If you wanted to add mean effect sizes as well as sample sizes to your `summ_health` table, how would you organize the table? (How many columns would it have and what would there names be?) Why would you choose this over other alternatives?
+
+> your answer here
+
+2. Which of the tables (sample size and the effect size table) would you be more likely to use in a report, and why?
+
+> your answer here
+

@@ -1,0 +1,5 @@
+"0",""
+"0","# Select only the species and weight columns"
+"0","species_weight <- surveys %>%"
+"0","  select(species, weight)"
+"0","head(species_weight)"

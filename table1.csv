@@ -1,0 +1,9 @@
+Host class,Habitat,Effect Size Mean,Effect Size SD
+birds,terrestrial,-0.141,0.412
+fish,aquatic,-0.216,0.362
+herpetofauna,aquatic,-0.32,0.304
+herpetofauna,terrestrial,0.387,0.646
+invertebrates,aquatic,-0.685,0.331
+invertebrates,terrestrial,-0.29,0.581
+mammals,aquatic,-0.039,0.442
+mammals,terrestrial,0.026,0.33

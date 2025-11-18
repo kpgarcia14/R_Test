@@ -1,0 +1,7 @@
+"0","library(dplyr)"
+"0","squirrels <- filter(dat, animals == ""grey squirrel"")"
+"0","nrow(squirrels)"
+"1","[1]"
+"1"," 0"
+"1","
+"

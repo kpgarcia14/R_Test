@@ -1,0 +1,4 @@
+"0","values <- c(1,2,6,1,6,)
+"
+"2","Error in c(1, 2, 6, 1, 6, ) : argumento 6 está vazio
+"

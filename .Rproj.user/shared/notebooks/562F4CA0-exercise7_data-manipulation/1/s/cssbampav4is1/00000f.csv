@@ -1,0 +1,5 @@
+"0","contingency_table <- bird_data %>%"
+"0","  group_by(active_infection, antibody_detection) %>%"
+"0","    summarize(n=n()) "
+"0","  "
+"0",""

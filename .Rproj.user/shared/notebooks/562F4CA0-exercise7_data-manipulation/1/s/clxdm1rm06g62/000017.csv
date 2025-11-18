@@ -1,0 +1,5 @@
+"0",""
+"0","move_data_2 <- move_data %>%"
+"0","    left_join(bird_data %>% select(ID,active_infection, species, sex), by = ""ID"")"
+"0",""
+"0",""

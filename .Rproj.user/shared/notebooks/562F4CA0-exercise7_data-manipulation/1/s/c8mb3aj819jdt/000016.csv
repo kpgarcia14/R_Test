@@ -1,0 +1,8 @@
+"0","library(lubridate)"
+"0","bird_data<- bird_data %>%"
+"0","  mutate(year= year(sampling_date))"
+"0","bird_year<- bird_data %>%"
+"0","group_by(species, year) %>%"
+"0","  summarize(n= n()) %>%"
+"0","  pivot_wider(names_from= year, values_from= n, values_fill=0)"
+"0","bird_year"
